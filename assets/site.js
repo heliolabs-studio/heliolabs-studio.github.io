@@ -417,7 +417,7 @@ for (const box of $$('[data-screen]')) {
     at = (n + frames.length) % frames.length;
     const f = frames[at], gi = +f.dataset.game, b = btns[gi];
     frames.forEach(x => x.classList.toggle('on', x === f));
-    wake(f); wake(frames[(at + 1) % frames.length]);
+    wake(f); if (seen) wake(frames[(at + 1) % frames.length]);
     btns.forEach(x => x.toggleAttribute('aria-current', x === b));
     if (b.getAttribute('aria-current') !== null) b.setAttribute('aria-current', 'true');
     link.href = b.dataset.href; link.style.setProperty('--tint', b.style.getPropertyValue('--tint'));
